@@ -13,6 +13,12 @@ Mods known to be affected by this bug is Additional Filltypes, Seasonal Prices a
 
 It is safe to add this to an existing savegame and can be removed at any time without implications. This mod just silently operates in the background adding a workaround to the bug until it is fixed permanently in the base game.
 
+SYMPTOMS:
+- Error in log, something similar to: 
+-- "Failed to open xml file 'C:/MODS/FS25_ZYX_SeasonalPrices_crossplay/data/objects/bigBag/pigFood/bigBag_pigFood.xml'"
+-- "Unable to find vehicle storeitem for 'C:/MODS/FS25_ZYX_SeasonalPrices_crossplay/data/objects/bigBag/pigFood/bigBag_pigFood.xml'"
+- Unable to spawn pallets (e.g. using PowerTools)
+- Custom filltype (e.g. coal) has wheat texture
 _______________________________________________________________________________
 
 PROBLEM DESCRIPTION:
