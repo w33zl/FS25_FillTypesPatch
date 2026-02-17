@@ -1,14 +1,37 @@
 --[[
-SHORT DESCRIPTION OF WHAT YOUR MOD DOES GOES HERE
+Fixes a base game bug causing issues if two mods change the same filltype but the latter ones do not define texture paths.
 
 Author:     w33zl / Open Modding Alliance
 Version:    1.0.0
-Modified:   2026-02-16
+Modified:   2026-02-17
 
 Changelog:
 
-]]
 
+_______________________________________________________________________________
+
+EXAMPLE:
+
+Mod A and Mob B both change the WHEAT filltype, however only Mod A actually defines a texture path.
+
+MOD A XML:
+    <fillType name="WHEAT">
+        <textures diffuseColor="customWheat_diffuse.png" />
+    </fillType>
+
+MOD B XML:
+    <fillType name="WHEAT">
+        <textures unitSize="0.5"  />
+    </fillType>
+
+After MOD A is loaded, the path will look like this (all good so far):
+    fillTypePath = "C:/ModsFolders/FS25_MOD_A/customWheat_diffuse.png"
+
+After MOD B is loaded, the path will now look like this (causing errors):
+    fillTypePath = "C:/ModsFolders/FS25_MOD_B/C:/ModsFolders/FS25_MOD_A/customWheat_diffuse.png"
+
+This is because the base path of MOD A is prepended to the texture path of MOD B.
+]]
 
 local FillTypesPatch = Mod:init()
 
