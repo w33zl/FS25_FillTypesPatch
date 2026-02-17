@@ -4,6 +4,7 @@
     <version>0.9.0.0-dev</version>
     <title>
         <en>[DEV] FillTypes Patch</en>
+        <fr>Patch FillTypes</fr>
     </title>
     <description>
         <en><![CDATA[
@@ -17,8 +18,9 @@ SYMPTOMS:
 - Error in log, something similar to: 
 -- "Failed to open xml file 'C:/MODS/FS25_ZYX_SeasonalPrices_crossplay/data/objects/bigBag/pigFood/bigBag_pigFood.xml'"
 -- "Unable to find vehicle storeitem for 'C:/MODS/FS25_ZYX_SeasonalPrices_crossplay/data/objects/bigBag/pigFood/bigBag_pigFood.xml'"
+-- "Texture array layer 'C:/MODS/FS25_Coal_Factory/C:/MODS/FS25_AdditionalFilltypes/fillPlanes/coal_diffuse.png' couldn't be loaded."
 - Unable to spawn pallets (e.g. using PowerTools)
-- Custom filltype (e.g. coal) has wheat texture
+- Custom filltype (e.g. coal) has wrong texture (either black, transparent or might look like wheat)
 _______________________________________________________________________________
 
 PROBLEM DESCRIPTION:
@@ -26,24 +28,96 @@ PROBLEM DESCRIPTION:
 Mod A and Mob B both change the WHEAT filltype, however only Mod A actually defines a texture path.
 
 MOD A XML (texture path is defined):
-    <fillType name="WHEAT">
-        <textures diffuseColor="customWheat_diffuse.png" />
-    </fillType>
+|    <fillType name="WHEAT">
+|        <textures diffuseColor="customWheat_diffuse.png" />
+|    </fillType>
 
 MOD B XML (no texture path defined):
-    <fillType name="WHEAT">
-        <textures unitSize="0.5"  />
-    </fillType>
+|    <fillType name="WHEAT">
+|        <textures unitSize="0.5"  />
+|    </fillType>
 
 After MOD A is loaded, the path will look like this (all good so far):
-    fillTypePath = "C:/ModsFolders/FS25_MOD_A/customWheat_diffuse.png"
+|    fillTypePath = "C:/ModsFolders/FS25_MOD_A/customWheat_diffuse.png"
 
 After MOD B is loaded, the path will now look like this (causing errors):
-    fillTypePath = "C:/ModsFolders/FS25_MOD_B/C:/ModsFolders/FS25_MOD_A/customWheat_diffuse.png"
+|    fillTypePath = "C:/ModsFolders/FS25_MOD_B/C:/ModsFolders/FS25_MOD_A/customWheat_diffuse.png"
 
 This is because the base path of MOD A is prepended to the texture path of MOD B.
 ]]></en>
-    </description>
+<de><![CDATA[
+Ein Patch, der den Fehler behebt, der dadurch entsteht, dass zwei (oder mehr) Mods denselben Filltype ändern, während die letzteren keine expliziten Texturpfade definieren. Symptome dieses Fehlers sind Fehler im Log, Texturen, die wie Weizen aussehen (wenn es etwas anderes sein sollte) oder dass einige Fülltypen nicht als Paletten gespawnt werden können.
+
+Mods, von denen bekannt ist, dass sie von diesem Fehler betroffen sind, sind Additional Filltypes, Seasonal Prices und Coal Mine (aber grundsätzlich kann jede Mod, die Filltypes verändert, von diesem Problem betroffen sein). Wenn Sie Mods verwenden, die Fülltypen hinzufügen oder ändern, wird dieser Patch dringend empfohlen.
+
+Es ist sicher, diesen Patch zu einem bestehenden Spielstand hinzuzufügen, und er kann jederzeit ohne Folgen wieder entfernt werden. Diese Mod arbeitet im Hintergrund, um den Fehler zu umgehen, bis er im Basisspiel dauerhaft behoben ist.
+
+SYMPTOME:
+- Fehler im Log, etwa so:
+-- "Failed to open xml file 'C:/MODS/FS25_ZYX_SeasonalPrices_crossplay/data/objects/bigBag/pigFood/bigBag_pigFood.xml'"
+-- "Fahrzeugstoreitem für 'C:/MODS/FS25_ZYX_SeasonalPrices_crossplay/data/objects/bigBag/pigFood/bigBag_pigFood.xml' kann nicht gefunden werden"
+- Paletten können nicht gespawnt werden (z.B. mit PowerTools)
+- Benutzerdefinierter Fülltyp (z. B. Kohle) hat Weizen-Textur
+_______________________________________________________________________________
+
+PROBLEMBESCHREIBUNG:
+
+Mod A und Mob B ändern beide den Fülltyp WHEAT, aber nur Mod A definiert tatsächlich einen Texturpfad.
+
+MOD A XML (Texturpfad ist definiert):
+| <fillType name="WHEAT">
+| <textures diffuseColor="customWheat_diffuse.png" />
+| </fillType>
+
+MOD B XML (kein Texturpfad definiert):
+| <fillType name="WHEAT">
+| <textures unitSize="0.5" />
+| </fillType>
+
+Nach dem Laden von MOD A sieht der Pfad wie folgt aus (alles gut so weit):
+| fillTypePath = "C:/ModsFolders/FS25_MOD_A/customWheat_diffuse.png"
+
+Nach dem Laden von MOD B sieht der Pfad nun wie folgt aus (und verursacht Fehler):
+| fillTypePath = "C:/ModsFolders/FS25_MOD_B/C:/ModsFolders/FS25_MOD_A/customWheat_diffuse.png"
+
+Das liegt daran, dass der Basispfad von MOD A dem Texturpfad von MOD B vorangestellt wird.
+]]></de><fr><![CDATA[
+Un patch corrigeant le bug causé par deux (ou plus) mods changeant le même filltype, alors que ces derniers ne définissent pas de chemins de textures explicites. Les symptômes de ce bug sont des erreurs dans le log, des textures ressemblant à du blé (alors qu'il devrait s'agir d'autre chose) ou le fait que certains filltypes ne peuvent pas être créés en tant que palettes.
+
+Les mods connus pour être affectés par ce bug sont Additional Filltypes, Seasonal Prices et Coal Mine (mais en fait, tout mod modifiant les filltypes peut être affecté par ce problème). Si vous utilisez des mods qui ajoutent ou modifient les types de remplissage, ce patch est fortement recommandé.
+
+Il est possible de l'ajouter à une sauvegarde existante en toute sécurité et de le supprimer à tout moment sans conséquences. Ce mod fonctionne silencieusement en arrière-plan en ajoutant une solution de contournement au bug jusqu'à ce qu'il soit corrigé de façon permanente dans le jeu de base.
+
+SYMPTÔMES :
+- Erreur dans le journal, quelque chose de similaire à :
+-- "Failed to open xml file 'C:/MODS/FS25_ZYX_SeasonalPrices_crossplay/data/objects/bigBag/pigFood/bigBag_pigFood.xml'" -- "Unable to find vehicle store/bigBag_pigFood.xml" -- "Impossible de trouver le magasin de véhicules dans le jeu de base.
+-- "Impossible de trouver le storeitem véhicule pour 'C:/MODS/FS25_ZYX_SeasonalPrices_crossplay/data/objects/bigBag/pigFood/bigBag_pigFood.xml'"
+- Impossible de créer des palettes (par exemple en utilisant PowerTools)
+- Le type de remplissage personnalisé (par ex. charbon) a une texture de blé.
+_______________________________________________________________________________
+
+DESCRIPTION DU PROBLÈME :
+
+Mod A et Mob B modifient tous deux le filltype WHEAT, mais seul le Mod A définit réellement un chemin de texture.
+
+MOD A XML (le chemin de texture est défini) :
+<fillType name="WHEAT">
+| <textures diffuseColor="customWheat_diffuse.png" />
+</fillType>
+
+MOD B XML (pas de chemin de texture défini) :
+<fillType name="WHEAT"> <fillType name="WHEAT">
+| <textures unitSize="0.5" />
+</fillType>
+
+Après le chargement du MOD A, le chemin ressemblera à ceci (tout est bon jusqu'à présent) :
+| fillTypePath = "C:/ModsFolders/FS25_MOD_A/customWheat_diffuse.png"
+
+Après le chargement du MOD B, le chemin d'accès se présente comme suit (ce qui provoque des erreurs) :
+| Si le MOD B est chargé, le chemin sera le suivant (ce qui provoque des erreurs) : "fillTypePath = "C:/ModsFolders/FS25_MOD_B/C:/ModsFolders/FS25_MOD_A/customWheat_diffuse.png".
+
+Ceci est dû au fait que le chemin de la base du MOD A est ajouté au chemin de la texture du MOD B.
+]]></fr></description>
     <iconFilename>icon_ZYX_FillTypesPatch.dds</iconFilename>
     <!-- Change the line below to "false" if multiplayer is NOT supported -->
     <multiplayer supported="true" />
