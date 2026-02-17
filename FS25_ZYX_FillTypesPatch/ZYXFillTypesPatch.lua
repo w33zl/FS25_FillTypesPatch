@@ -34,60 +34,7 @@ This is because the base path of MOD A is prepended to the texture path of MOD B
 ]]
 
 local FillTypesPatch = Mod:init()
-
--- Just to ensure we never get a nil error no matter what happens
--- FillTypeDesc = FillTypeDesc or {}
-
-
----*** Copied from gameSource\scripts\fillTypes\FillTypeDesc.lua game version v1.15.0.0 ***---
---- Issue found by FirenzeIT in Seasonal Prices (#11). Root cause identified by w33zl and Farmstim Tim.
--- FillTypeDesc.loadFromXMLFile = Utils.overwrittenFunction(FillTypeDesc.loadFromXMLFile, function(self, superFunc, xmlFile, key, baseDirectory, customEnvironment, ...)
---     local isEmpty = true
---     local oldDiffuseMapFilename = nil
---     if self.layerTextures ~= nil then        
-        
---         isEmpty = self.layerTextures.diffuseMapFilename == nil
---     end
-
---     if not isEmpty then
---         Log:var("self.layerTextures.diffuseMapFilename [BEFORE]", self.layerTextures.diffuseMapFilename)
---         oldDiffuseMapFilename = self.layerTextures.diffuseMapFilename
---     end
-
---     local retVal = superFunc(self, xmlFile, key, baseDirectory, customEnvironment, ...)
-    
---     if self.layerTextures ~= nil and not isEmpty then
---         -- check if ":/" occurs anywhere else than in the first position of the string diffuseMapFilename
---         local isError = string.find(self.layerTextures.diffuseMapFilename, ":/", 3) ~= nil
-
---         -- local testValue = xmlFile:getValue(key .. ".textures#diffuse", self.layerTextures.diffuseMapFilename, baseDirectory)
---         -- local testValue2 = xmlFile:getValue(key .. ".textures#diffuse", self.layerTextures.diffuseMapFilename)
---         -- local testValue3 = xmlFile:getValue(key .. ".textures#diffuse")
---         -- Log:var("testValue", testValue)
---         -- Log:var("testValue2", testValue2)
---         -- Log:var("testValue3", testValue3)
-        
---         -- Log:var("isEmpty", isEmpty)
---         Log:var("self.layerTextures.diffuseMapFilename [AFTER]", self.layerTextures.diffuseMapFilename)
-
---         Log:var("isError", isError)
-
---         if isError then
---             self.layerTextures.diffuseMapFilename = xmlFile:getValue(key .. ".textures#diffuse", oldDiffuseMapFilename)
---             -- self.layerTextures.diffuseMapFilename = xmlFile:getValue(key .. ".textures#diffuse", self.layerTextures.diffuseMapFilename or baseDirectory)
-
---             Log:var("self.layerTextures.diffuseMapFilename [FIXED]", self.layerTextures.diffuseMapFilename)
---         end
-
-
-        
---     end
-    
---     return retVal
--- end)
-
 local ClassUtil = FillTypesPatch.__g.ClassUtil -- Prevent null issues (why Giants, why?...)
-
 
 --- This function creates a safer wrapper around XML file path value retrieval solving a base game bug.
 --- The bug occurs when two (or more) mods change/add a filltype with the same name, and at least one of the mods does not define texture paths (except the first mod can omit the path safely)
@@ -100,6 +47,8 @@ local function safeGetPath(xmlFile, key, defaultValue, baseDir)
     return xmlFile:getValue(key, nil, baseDir) or defaultValue
 end
 
+---*** Copied from gameSource\scripts\fillTypes\FillTypeDesc.lua game version v1.15.0.0 ***---
+--- Issue found by FirenzeIT in Seasonal Prices (#11). Root cause identified by w33zl and Farmstim Tim.
 FillTypeDesc.loadFromXMLFile = Utils.overwrittenFunction(FillTypeDesc.loadFromXMLFile, function(self, superFunc, xmlFile, key, baseDirectory, customEnvironment, ...)
     self.name = xmlFile:getValue(key.."#name")
     --// Log:var("ClassUtil.getIsValidIndexName", ClassUtil.getIsValidIndexName) -- Why is this ever nil, what is the purpose of that?!
