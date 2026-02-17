@@ -30,5 +30,7 @@
     "**/modLib/UIHelper.lua",
     "**/modLib/VehicleWorkshop.lua",
     "**/modLib/placeable.xsd"
-  ]
+  ],
+  "autoBumpModDescVersion": true,
+  "name": "FS25_ZYX_FillTypesPatch"
 }

@@ -1,7 +1,7 @@
 <?xml version="1.0" standalone="no"?>
-<modDesc descVersion="105" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/w33zl/FS25_WeezlsModLib/master/xml/modDesc.xsd">
+<modDesc descVersion="106" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/w33zl/FS25_WeezlsModLib/master/xml/modDesc.xsd">
     <author>w33zl</author>
-    <version>0.9.0.0-dev</version>
+    <version>1.0.0.0-dev</version>
     <title>
         <en>[DEV] FillTypes Patch</en>
         <fr>Patch FillTypes</fr>
@@ -119,15 +119,10 @@ Après le chargement du MOD B, le chemin d'accès se présente comme suit (ce qu
 Ceci est dû au fait que le chemin de la base du MOD A est ajouté au chemin de la texture du MOD B.
 ]]></fr></description>
     <iconFilename>icon_ZYX_FillTypesPatch.dds</iconFilename>
-    <!-- Change the line below to "false" if multiplayer is NOT supported -->
-    <multiplayer supported="true" />
-    <!-- Uncommit the line below to activate language/translation files, also do not forget to rename "language_LANGCODE.xml" -->
-    <!-- <l10n filenamePrefix="language" /> -->
+    <multiplayer supported="true"/>
     <extraSourceFiles>
-        <sourceFile filename="scripts/modLib/LogHelper.lua" />
-        <!-- Must be placed before the ModHelper -->
-        <sourceFile filename="scripts/modLib/ModHelper.lua" />
-        <!-- Must be placed before the actual mod script -->
-        <sourceFile filename="ZYXFillTypesPatch.lua" />
+        <sourceFile filename="scripts/modLib/LogHelper.lua"/>
+        <sourceFile filename="scripts/modLib/ModHelper.lua"/>
+        <sourceFile filename="ZYXFillTypesPatch.lua"/>
     </extraSourceFiles>
 </modDesc>
