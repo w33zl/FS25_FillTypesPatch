@@ -1,0 +1,14 @@
+deploy/output/*
+deploy/releases/*
+
+*.exe
+.env
+.vscode/*
+graphics/*
+docs/*
+*.bak
+*/modDesc.build
+*/.build/*
+Extras/*
+test.cmd
+FS25_BootstrapMod/.fsproj2
